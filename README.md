@@ -24,3 +24,15 @@ Reinicie a API antes de validar para que a primeira tarefa receba o ID 1. Com o 
 ```bash
 autograde validar 4.1
 ```
+
+## Rotas
+
+| Método | Rota | Corpo de entrada | Resposta |
+| --- | --- | --- | --- |
+| GET | `/health` | — | 200 e `{"status":"ok"}` |
+| POST | `/tarefas` | `{"titulo":"estudar APIs"}` | 201 e a nova tarefa com `concluida: false` |
+| GET | `/tarefas` | — | 200 e a lista de tarefas |
+| GET | `/tarefas/{id}` | — | 200 e a tarefa, ou 404 |
+| PUT | `/tarefas/{id}` | `{"titulo":"estudar APIs REST","concluida":true}` | 200 e a tarefa atualizada, ou 404 |
+
+O FastAPI valida o corpo JSON e gera a documentação das rotas. Um dicionário indexado por ID permite buscar e atualizar diretamente cada tarefa. O POST gera IDs sequenciais a partir de 1. O PUT preserva o ID e substitui o título e o estado de conclusão. As operações devem ser executadas com um único processo do Uvicorn para compartilhar a mesma lista em memória.
